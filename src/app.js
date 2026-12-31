@@ -15,4 +15,13 @@ app.use(express.static('public'))
 // Routes
 app.use('/api',router)
 
+// Global error handler
+app.use((err, req, res, next) => {
+    console.error(err);
+    const status = err.status || (err.name === 'MulterError' ? 400 : 500);
+    res.status(status).json({
+        message: err.message || 'Internal Server Error'
+    });
+});
+
 export default app
