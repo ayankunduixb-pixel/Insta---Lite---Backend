@@ -18,7 +18,7 @@ app.use('/api',router)
 // Global error handler
 app.use((err, req, res, next) => {
     console.error(err);
-    const status = err.status || (err.name === 'MulterError' ? 400 : 500);
+    const status = err.status || (err.name === 'MulterError' || err.name === 'ValidationError' ? 400 : 500);
     res.status(status).json({
         message: err.message || 'Internal Server Error'
     });

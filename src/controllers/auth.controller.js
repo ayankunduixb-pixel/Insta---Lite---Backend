@@ -7,9 +7,15 @@ import { generateToken, verifyToken } from '../utils/auth.utils.js';
  * @access  Public
  */
 
-export const registerUser = async (req, res) => {
+export const registerUser = async (req, res, next) => {
+    try {
+        const { username, email, password } = req.body || {};
 
-    const { username, email, password } = req.body;
+        if (!username || !email || !password) {
+            return res.status(400).json({
+                message: 'Username, email, and password are required'
+            });
+        }
 
     const isUserExists = await userModel.findOne({
         $or: [
@@ -50,6 +56,9 @@ export const registerUser = async (req, res) => {
             email: user.email
         }
     })
+    } catch (error) {
+        next(error);
+    }
 }
 
 /**
@@ -57,9 +66,15 @@ export const registerUser = async (req, res) => {
  * @desc    Login a user
  * @access  Public
  */
-export const loginUser = async (req, res) => {
+export const loginUser = async (req, res, next) => {
+    try {
+        const { email, password } = req.body || {};
 
-    const { email, password } = req.body;
+        if (!email || !password) {
+            return res.status(400).json({
+                message: 'Email and password are required'
+            });
+        }
 
     const user = await userModel.findOne({ email: email.toLowerCase() })
 
@@ -95,5 +110,7 @@ export const loginUser = async (req, res) => {
             email: user.email
         }
     })
-
+    } catch (error) {
+        next(error);
+    }
 }
